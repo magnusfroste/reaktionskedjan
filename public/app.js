@@ -124,11 +124,7 @@
     if (!ljudPa) return;
     try {
       if (window.__rost) { var a = window.__rost(text); if (a) return; }
-      if ("speechSynthesis" in window) {
-        var u = new SpeechSynthesisUtterance(text);
-        u.lang = "sv-SE"; u.rate = 0.95;
-        window.speechSynthesis.cancel(); window.speechSynthesis.speak(u);
-      }
+      
     } catch (e) {}
   }
   function kottenEvent(n) { try { window.skolappar && window.skolappar.event(n); } catch (e) {} }
@@ -290,7 +286,7 @@
       ljudPa = !ljudPa;
       $("#ljud").classList.toggle("av", !ljudPa);
       $("#ljudikon").innerHTML = ljudPa ? '<path d="M4 9h3l4-4v14l-4-4H4z"/><path d="M15 8a5 5 0 0 1 0 8" fill="none" stroke="currentColor" stroke-width="1.8"/>' : '<path d="M4 9h3l4-4v14l-4-4H4z"/><path d="M15 9l5 6M20 9l-5 6" fill="none" stroke="currentColor" stroke-width="1.8"/>';
-      if (!ljudPa) { try { window.speechSynthesis && window.speechSynthesis.cancel(); } catch (e) {} }
+      if (!ljudPa) { try { if (window.__rostStopp) window.__rostStopp(); } catch (e) {} }
       else ton(600, 80);
       if (!ljudPa) kottenEvent("sound_off");
     });
