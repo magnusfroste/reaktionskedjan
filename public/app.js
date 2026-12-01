@@ -127,7 +127,7 @@
       
     } catch (e) {}
   }
-  function kottenEvent(n) { try { window.skolappar && window.skolappar.event(n); } catch (e) {} }
+  function kottenEvent(n, v) { try { window.skolappar && window.skolappar.event(n, v); } catch (e) {} }
 
   /* ---------------- Tillstånd ---------------- */
   var S = { niva: 0, steg: 0, stjarnor: 0, val: null, svar: {}, fel: 0, klar: false, lage: "start" };
@@ -225,13 +225,13 @@
     }
     /* hela kedjan stämmer */
     S.stjarnor += k.steg.length;
+    kottenEvent("round_done", Math.round(100 * k.steg.length / (k.steg.length + S.fel)));
     S.fel = 0;
     $("#stjarnor").textContent = S.stjarnor + " ★";
     $("#svar").hidden = true;
     Array.prototype.forEach.call(document.querySelectorAll(".steg"), function (e) { e.classList.add("ratt"); });
     ton(660, 120); setTimeout(function () { ton(880, 140); }, 130); setTimeout(function () { ton(1100, 220); }, 280);
     säg("Hela kedjan stämmer!");
-    kottenEvent("level");
     setTimeout(nästa, 1400);
   }
 
@@ -251,6 +251,8 @@
     $("#svar").hidden = true;
     ritaKedja(); ritaBrickor();
     säg(k.intro);
+    kottenEvent("round_start");
+    kottenEvent("level", S.niva + 1);
   }
 
   function klart() {
@@ -259,7 +261,6 @@
     $("#slut-poang").textContent = S.stjarnor + " stjärnor";
     kotten($("#slut-kotten"), "glad");
     säg("Alla kedjor klara! " + SIFFRA[S.stjarnor] + " stjärnor.");
-    kottenEvent("round_done");
   }
 
   /* ---------------- Start och kontroller ---------------- */
@@ -268,7 +269,6 @@
     $("#startskarm").hidden = true;
     $("#spel").hidden = false;
     $("#slut").hidden = true;
-    kottenEvent("round_start");
     startaNiva();
   }
 
