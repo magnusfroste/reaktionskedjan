@@ -89,24 +89,6 @@
     return d;
   }
 
-  /* ---------------- Kotten ---------------- */
-  var KF = "#b8189a"; /* byts nedan mot appens färger */
-  function kotten(svg, lage) {
-    var oga = lage === "glad" ? 1 : 0.8;
-    svg.innerHTML =
-      '<g>' +
-      '<ellipse cx="20" cy="26" rx="12" ry="11" fill="#b07d4b"/>' +
-      '<path d="M8 20 Q5 10 12 6 Q14 14 16 16 Z" fill="#8a5f36"/>' +
-      '<path d="M32 20 Q35 10 28 6 Q26 14 24 16 Z" fill="#8a5f36"/>' +
-      '<path d="M20 6 Q22 1 26 2 Q23 5 23 8 Z" fill="#5f8f3e"/>' +
-      '<circle cx="15.5" cy="24" r="2.6" fill="#2b2118"/>' +
-      '<circle cx="24.5" cy="24" r="2.6" fill="#2b2118"/>' +
-      '<circle cx="16.3" cy="23.2" r="' + oga + '" fill="#fff"/>' +
-      '<circle cx="25.3" cy="23.2" r="' + oga + '" fill="#fff"/>' +
-      '<path d="M16 31 Q20 ' + (lage === "glad" ? "35 24 31" : "32 24 32") + '" stroke="#2b2118" stroke-width="1.6" fill="none" stroke-linecap="round"/>' +
-      '</g>';
-  }
-
   /* ---------------- Ljud ---------------- */
   var AC = null, ljudPa = true;
   function ton(frek, ms, typ) {
@@ -259,7 +241,6 @@
     S.klar = true; S.lage = "klar";
     $("#slut").hidden = false;
     $("#slut-poang").textContent = S.stjarnor + " stjärnor";
-    kotten($("#slut-kotten"), "glad");
     säg("Alla kedjor klara! " + SIFFRA[S.stjarnor] + " stjärnor.");
   }
 
@@ -273,8 +254,6 @@
   }
 
   document.addEventListener("DOMContentLoaded", function () {
-    kotten($("#hud-kotten"), "glad");
-    kotten($("#start-kotten"), "glad");
     $("#spela").addEventListener("click", starta);
     $("#igen").addEventListener("click", starta);
     $("#kraft").addEventListener("click", kör);
